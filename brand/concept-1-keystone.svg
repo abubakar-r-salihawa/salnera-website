@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- SALNERA Concept 1: Meridian Keystone (Dark / Universal) -->
+  <title>SALNERA — Meridian Keystone</title>
+  <!-- Upper-left architectural bracket (Data & Engineering) -->
+  <path d="M12 10H52L43 19H21V31L12 40V10Z" fill="#10B981" />
+  <!-- Lower-right architectural bracket (Automation & AI) -->
+  <path d="M52 54H12L21 45H43V33L52 24V54Z" fill="#0C0F0E" />
+  <!-- Central sovereign fulcrum (Reconciliation / Equilibrium / Truth) -->
+  <polygon points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A" />
+</svg>

@@ -1,0 +1,12 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- SALNERA Concept 3: Stratum Nexus (4-Layer Sovereign Stack) -->
+  <title>SALNERA — Stratum Nexus</title>
+  <!-- Layer 4: Applied AI (Apex) -->
+  <path d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A" />
+  <!-- Layer 3: Automation -->
+  <path d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#10B981" />
+  <!-- Layer 2: Data Systems -->
+  <path d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="#0C0F0E" />
+  <!-- Layer 1: Engineering Foundation -->
+  <path d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#2A3330" />
+</svg>

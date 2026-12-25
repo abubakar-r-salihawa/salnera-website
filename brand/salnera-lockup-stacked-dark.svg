@@ -1,0 +1,36 @@
+<svg width="280" height="210" viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>SALNERA — Stacked Lockup (For Dark Surfaces)</title>
+  <g transform="translate(88, 16) scale(1.625)">
+    <path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#F6F5F0" />
+    <path d="M41.5 13.5L50.5 22.5" stroke="#C8A24A" stroke-width="2.6" stroke-linecap="square" />
+    <path d="M13.5 41.5L22.5 50.5" stroke="#059669" stroke-width="2.6" stroke-linecap="square" />
+    <path
+      d="M44 20H24.5L20.5 24V28L24.5 32H39.5L43.5 36V40L39.5 44H20"
+      stroke="#0C0F0E"
+      stroke-width="5.2"
+      stroke-linecap="butt"
+      stroke-linejoin="miter"
+    />
+  </g>
+  <text
+    x="140"
+    y="156"
+    text-anchor="middle"
+    fill="#F6F5F0"
+    font-family="'Space Grotesk', 'Inter', system-ui, sans-serif"
+    font-size="34"
+    font-weight="700"
+    letter-spacing="8"
+  >SALNERA</text>
+  <rect x="122" y="168" width="36" height="2" fill="#C8A24A" />
+  <text
+    x="140"
+    y="190"
+    text-anchor="middle"
+    fill="#9CA8A3"
+    font-family="'JetBrains Mono', ui-monospace, monospace"
+    font-size="10"
+    font-weight="600"
+    letter-spacing="3.5"
+  >DATA · AI · ENGINEERING</text>
+</svg>

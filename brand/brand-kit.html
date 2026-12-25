@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SALNERA — Sovereign Seal Brand Guidelines</title>
+  <link rel="icon" type="image/svg+xml" href="./salnera-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --obs: #0C0F0E; --paper: #F6F5F0; --em: #10B981; --em-d: #059669; --gold: #C8A24A; --border: #DEDCD3; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--obs); padding: 48px 24px 80px; line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--em-d); font-weight: 600; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; margin-top: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { border-radius: 16px; border: 1px solid var(--border); overflow: hidden; background: #fff; }
+    .stage { padding: 36px 28px; display: flex; align-items: center; justify-content: center; min-height: 150px; }
+    .stage.dark { background: var(--obs); color: var(--paper); }
+    .stage.light { background: var(--paper); color: var(--obs); }
+    .stage.white { background: #fff; color: var(--obs); }
+    .meta { padding: 12px 16px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 11px; display: flex; justify-content: space-between; color: #545F5A; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .swatch { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--border); }
+    .chip { width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(0,0,0,.1); flex-shrink: 0; }
+    .label { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; }
+    .hex { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #545F5A; }
+    .og-wrap { border-radius: 16px; overflow: hidden; border: 1px solid #242C29; background: var(--obs); }
+    .og-wrap img { display: block; width: 100%; height: auto; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; letter-spacing: 0.02em; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Final Production Brand Kit · Concept 02</div>
+        <h1>SALNERA — Sovereign Seal</h1>
+      </div>
+      <div class="hex">Exact 45° chamfered geometry · 180° rotational symmetry</div>
+    </header>
+
+    <section>
+      <h2>Color System</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#0C0F0E"></div><div><div class="label">Obsidian Ink</div><div class="hex">#0C0F0E</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#F6F5F0"></div><div><div class="label">Sovereign Paper</div><div class="hex">#F6F5F0</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#10B981"></div><div><div class="label">Signal Emerald</div><div class="hex">#10B981 / #059669</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#C8A24A"></div><div><div class="label">Meridian Gold</div><div class="hex">#C8A24A</div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Horizontal Lockups</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="stage light"><img src="./salnera-lockup-horizontal-light.svg" alt="Horizontal light lockup" style="max-width:100%; height:auto;" /></div>
+          <div class="meta"><span>Light Surface</span><span>salnera-lockup-horizontal-light.svg</span></div>
+        </div>
+        <div class="card">
+          <div class="stage dark"><img src="./salnera-lockup-horizontal-dark.svg" alt="Horizontal dark lockup" style="max-width:100%; height:auto;" /></div>
+          <div class="meta"><span>Dark Surface</span><span>salnera-lockup-horizontal-dark.svg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Emblem Variants &amp; Stacked Lockup</h2>
+      <div class="grid-4">
+        <div class="card">
+          <div class="stage light"><img src="./salnera-mark-dark.svg" alt="Primary seal" width="84" height="84" /></div>
+          <div class="meta"><span>Primary</span><span>salnera-mark-dark.svg</span></div>
+        </div>
+        <div class="card">
+          <div class="stage dark"><img src="./salnera-mark-light.svg" alt="Inverted seal" width="84" height="84" /></div>
+          <div class="meta"><span>Inverted</span><span>salnera-mark-light.svg</span></div>
+        </div>
+        <div class="card">
+          <div class="stage white"><img src="./salnera-mark-mono-black.svg" alt="Mono black seal" width="84" height="84" /></div>
+          <div class="meta"><span>Mono Black</span><span>salnera-mark-mono-black.svg</span></div>
+        </div>
+        <div class="card">
+          <div class="stage dark"><img src="./salnera-mark-mono-white.svg" alt="Mono white seal" width="84" height="84" /></div>
+          <div class="meta"><span>Mono White</span><span>salnera-mark-mono-white.svg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Stacked Lockup &amp; Optical Favicon</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="stage dark"><img src="./salnera-lockup-stacked-dark.svg" alt="Stacked lockup" style="max-width:260px; height:auto;" /></div>
+          <div class="meta"><span>Stacked (Avatars / Decks)</span><span>salnera-lockup-stacked-dark.svg</span></div>
+        </div>
+        <div class="card">
+          <div class="stage white" style="gap:28px; align-items:flex-end;">
+            <div style="text-align:center"><img src="./salnera-favicon.svg" width="16" height="16" alt="16px" /><div class="hex" style="margin-top:6px">16px</div></div>
+            <div style="text-align:center"><img src="./salnera-favicon.svg" width="24" height="24" alt="24px" /><div class="hex" style="margin-top:6px">24px</div></div>
+            <div style="text-align:center"><img src="./salnera-favicon.svg" width="32" height="32" alt="32px" /><div class="hex" style="margin-top:6px">32px</div></div>
+            <div style="text-align:center"><img src="./salnera-favicon.svg" width="64" height="64" alt="64px" /><div class="hex" style="margin-top:6px">64px</div></div>
+          </div>
+          <div class="meta"><span>Optical Favicon</span><span>salnera-favicon.svg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Social / OG Banner (1200×630)</h2>
+      <div class="og-wrap">
+        <img src="./salnera-og-banner.svg" alt="SALNERA Social Banner" />
+      </div>
+    </section>
+  </div>
+</body>
+</html>

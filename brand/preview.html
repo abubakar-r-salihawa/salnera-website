@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SALNERA — Brand Identity Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0C0F0E;
+      --obsidian-elevated: #141917;
+      --obsidian-border: #242C29;
+      --paper: #F6F5F0;
+      --paper-card: #FFFFFF;
+      --paper-border: #E2E0D8;
+      --emerald: #059669;
+      --emerald-bright: #10B981;
+      --gold: #C8A24A;
+      --gold-soft: #DFBF6E;
+      --muted: #64706B;
+      --muted-dark: #94A09B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--obsidian);
+      line-height: 1.5;
+      padding: 40px 24px 80px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.dark-canvas {
+      background: var(--obsidian);
+      color: var(--paper);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header.top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--paper-border);
+      margin-bottom: 40px;
+    }
+
+    body.dark-canvas header.top { border-color: var(--obsidian-border); }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    body.dark-canvas .subtitle { color: var(--muted-dark); }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.toggle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--paper-border);
+      background: var(--paper-card);
+      color: var(--obsidian);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    body.dark-canvas button.toggle {
+      background: var(--obsidian-elevated);
+      border-color: var(--obsidian-border);
+      color: var(--paper);
+    }
+
+    button.toggle.active {
+      background: var(--obsidian);
+      color: var(--paper);
+      border-color: var(--obsidian);
+    }
+
+    body.dark-canvas button.toggle.active {
+      background: var(--emerald-bright);
+      color: var(--obsidian);
+      border-color: var(--emerald-bright);
+    }
+
+    /* Palette Strip */
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-border);
+    }
+
+    body.dark-canvas .swatch {
+      background: var(--obsidian-elevated);
+      border-color: var(--obsidian-border);
+    }
+
+    .chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(128, 128, 128, 0.2);
+      flex-shrink: 0;
+    }
+
+    .swatch-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .swatch-hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    body.dark-canvas .swatch-hex { color: var(--muted-dark); }
+
+    /* Concept Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      border-radius: 20px;
+      border: 1px solid var(--paper-border);
+      background: var(--paper-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark-canvas .card {
+      background: var(--obsidian-elevated);
+      border-color: var(--obsidian-border);
+    }
+
+    .card-head {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--paper-border);
+    }
+
+    body.dark-canvas .card-head { border-color: var(--obsidian-border); }
+
+    .concept-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .concept-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .archetype {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--paper-border);
+      color: var(--muted);
+    }
+
+    body.dark-canvas .archetype {
+      border-color: var(--obsidian-border);
+      color: var(--muted-dark);
+    }
+
+    /* Split preview: Daylight | Obsidian */
+    .stage-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 190px;
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      position: relative;
+    }
+
+    .stage.light {
+      background: #F6F5F0;
+      color: #0C0F0E;
+    }
+
+    .stage.dark {
+      background: #0C0F0E;
+      color: #F6F5F0;
+    }
+
+    .stage.mono-light {
+      background: #FFFFFF;
+      color: #0C0F0E;
+    }
+
+    .stage.mono-dark {
+      background: #0C0F0E;
+      color: #F6F5F0;
+    }
+
+    .stage-label {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+
+    .lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lockup-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .wordmark-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.68;
+    }
+
+    /* Scale + App Icon Strip */
+    .stress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--paper-border);
+      border-bottom: 1px solid var(--paper-border);
+      background: rgba(12, 15, 14, 0.02);
+    }
+
+    body.dark-canvas .stress-bar {
+      border-color: var(--obsidian-border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .scale-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scale-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    body.dark-canvas .scale-label { color: var(--muted-dark); }
+
+    .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #0C0F0E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(200, 162, 74, 0.28);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .app-icon-light {
+      background: #FFFFFF;
+      border-color: #DCDAD0;
+    }
+
+    .card-body {
+      padding: 20px 24px 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    body.dark-canvas .card-body { color: var(--muted-dark); }
+
+    .card-body strong {
+      color: var(--obsidian);
+      font-weight: 600;
+    }
+
+    body.dark-canvas .card-body strong { color: var(--paper); }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #047857;
+      letter-spacing: 0.06em;
+    }
+
+    body.dark-canvas .pill {
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Standalone Corporate Brand Kit · 4 Directions</div>
+        <h1>SALNERA</h1>
+        <p class="subtitle">
+          Independent brand identity concepts for <strong>SALNERA</strong> as a standalone company uniting
+          <strong>Data · Automation · AI · Engineering</strong>. Built with an institutional
+          <strong>Obsidian, Emerald &amp; Sovereign Gold</strong> palette—completely detached from your personal portfolio.
+        </p>
+      </div>
+      <div class="controls">
+        <button class="toggle active" id="btnColor" onclick="setMode('color')">Color System</button>
+        <button class="toggle" id="btnMono" onclick="setMode('mono')">Pure Monochrome</button>
+        <button class="toggle" id="btnCanvas" onclick="toggleCanvas()">Dark Canvas</button>
+      </div>
+    </header>
+
+    <section class="palette" aria-label="Color System">
+      <div class="swatch">
+        <div class="chip" style="background:#0C0F0E"></div>
+        <div>
+          <div class="swatch-name">Obsidian Ink</div>
+          <div class="swatch-hex">#0C0F0E · Authority</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F6F5F0"></div>
+        <div>
+          <div class="swatch-name">Sovereign Paper</div>
+          <div class="swatch-hex">#F6F5F0 · Clarity</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#059669"></div>
+        <div>
+          <div class="swatch-name">Signal Emerald</div>
+          <div class="swatch-hex">#059669 / #10B981</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#C8A24A"></div>
+        <div>
+          <div class="swatch-name">Meridian Gold</div>
+          <div class="swatch-hex">#C8A24A · Precision</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid" id="grid">
+
+      <!-- CONCEPT 1: MERIDIAN KEYSTONE -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="concept-tag">Concept 01</div>
+            <div class="concept-title">Meridian Keystone</div>
+          </div>
+          <span class="archetype">Abstract Symbol</span>
+        </div>
+
+        <div class="stage-split">
+          <div class="stage light">
+            <span class="stage-label">Light</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="1" data-theme="light">
+                <path class="c-em" d="M12 10H52L43 19H21V31L12 40V10Z" fill="#059669" />
+                <path class="c-ink" d="M52 54H12L21 45H43V33L52 24V54Z" fill="#0C0F0E" />
+                <polygon class="c-gold" points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage dark">
+            <span class="stage-label">Dark</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="1" data-theme="dark">
+                <path class="c-em" d="M12 10H52L43 19H21V31L12 40V10Z" fill="#10B981" />
+                <path class="c-ink" d="M52 54H12L21 45H43V33L52 24V54Z" fill="#F6F5F0" />
+                <polygon class="c-gold" points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stress-bar">
+          <div class="scale-group">
+            <span class="scale-label">Scale Test</span>
+            <svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M12 10H52L43 19H21V31L12 40V10Z" fill="#059669"/><path d="M52 54H12L21 45H43V33L52 24V54Z" fill="currentColor"/><polygon points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A"/></svg>
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M12 10H52L43 19H21V31L12 40V10Z" fill="#059669"/><path d="M52 54H12L21 45H43V33L52 24V54Z" fill="currentColor"/><polygon points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A"/></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none"><path d="M12 10H52L43 19H21V31L12 40V10Z" fill="#059669"/><path d="M52 54H12L21 45H43V33L52 24V54Z" fill="currentColor"/><polygon points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A"/></svg>
+          </div>
+          <div class="scale-group">
+            <span class="scale-label">App Icons</span>
+            <div class="app-icon">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M12 10H52L43 19H21V31L12 40V10Z" fill="#10B981"/><path d="M52 54H12L21 45H43V33L52 24V54Z" fill="#F6F5F0"/><polygon points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A"/></svg>
+            </div>
+            <div class="app-icon app-icon-light">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M12 10H52L43 19H21V31L12 40V10Z" fill="#059669"/><path d="M52 54H12L21 45H43V33L52 24V54Z" fill="#0C0F0E"/><polygon points="32,23.5 40.5,32 32,40.5 23.5,32" fill="#C8A24A"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p>
+            <strong>Meaning:</strong> Two interlocking architectural brackets represent the balance between
+            <em>physical engineering &amp; data</em> (Emerald) and <em>automation &amp; AI</em> (Obsidian/Ivory).
+            The central <strong>Gold Keystone</strong> is the exact point of reconciliation, calibration, and truth.
+          </p>
+          <p>
+            <strong>Best for:</strong> Institutional enterprise software, fintech tools like SALNERA Recon,
+            pitch decks, and global venture positioning (Palantir / Stripe / Blackstone energy).
+          </p>
+          <div class="pillars">
+            <span class="pill">Reconciliation</span>
+            <span class="pill">Equilibrium</span>
+            <span class="pill">Enterprise Trust</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 2: SOVEREIGN SEAL -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="concept-tag">Concept 02</div>
+            <div class="concept-title">Sovereign Seal</div>
+          </div>
+          <span class="archetype">Machined Monogram</span>
+        </div>
+
+        <div class="stage-split">
+          <div class="stage light">
+            <span class="stage-label">Light</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="2" data-theme="light">
+                <path class="c-ink" d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#0C0F0E" />
+                <path class="c-gold-s" d="M43 12L52 21" stroke="#C8A24A" stroke-width="2.4" stroke-linecap="square" />
+                <path class="c-em-s" d="M12 43L21 52" stroke="#10B981" stroke-width="2.4" stroke-linecap="square" />
+                <path class="c-bg-s" d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22" stroke="#F6F5F0" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage dark">
+            <span class="stage-label">Dark</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="2" data-theme="dark">
+                <path class="c-ink" d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#F6F5F0" />
+                <path class="c-gold-s" d="M43 12L52 21" stroke="#C8A24A" stroke-width="2.4" stroke-linecap="square" />
+                <path class="c-em-s" d="M12 43L21 52" stroke="#059669" stroke-width="2.4" stroke-linecap="square" />
+                <path class="c-bg-s" d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22" stroke="#0C0F0E" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stress-bar">
+          <div class="scale-group">
+            <span class="scale-label">Scale Test</span>
+            <svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#0C0F0E"/><path d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22" stroke="#F6F5F0" stroke-width="5.2" stroke-linecap="square"/></svg>
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#0C0F0E"/><path d="M43 12L52 21" stroke="#C8A24A" stroke-width="2.6" stroke-linecap="square"/><path d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22" stroke="#F6F5F0" stroke-width="5.2" stroke-linecap="square"/></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none"><path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#0C0F0E"/><path d="M43 12L52 21" stroke="#C8A24A" stroke-width="2.4" stroke-linecap="square"/><path d="M12 43L21 52" stroke="#10B981" stroke-width="2.4" stroke-linecap="square"/><path d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22" stroke="#F6F5F0" stroke-width="5.2" stroke-linecap="square"/></svg>
+          </div>
+          <div class="scale-group">
+            <span class="scale-label">App Icons</span>
+            <div class="app-icon">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#18201D" stroke="#C8A24A" stroke-width="1.5"/><path d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22" stroke="#F6F5F0" stroke-width="5.2" stroke-linecap="square"/></svg>
+            </div>
+            <div class="app-icon app-icon-light">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#0C0F0E"/><path d="M43 12L52 21" stroke="#C8A24A" stroke-width="2.4" stroke-linecap="square"/><path d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22" stroke="#F6F5F0" stroke-width="5.2" stroke-linecap="square"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p>
+            <strong>Meaning:</strong> A precision-chamfered octagon echoing both a <em>machined mechanical bolt</em>
+            and a <em>sovereign privacy seal</em>—with a sculpted 45°-chamfered <strong>"S"</strong> carved cleanly
+            from solid ink. Gold &amp; Emerald bevel notches mark verified quality.
+          </p>
+          <p>
+            <strong>Best for:</strong> Hardware/IoT products (ESP32), desktop apps, corporate stamps,
+            official invoices, and security-first offline software.
+          </p>
+          <div class="pillars">
+            <span class="pill">Industrial Grade</span>
+            <span class="pill">Offline Privacy</span>
+            <span class="pill">Hardware + Software</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 3: STRATUM NEXUS -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="concept-tag">Concept 03</div>
+            <div class="concept-title">Stratum Nexus</div>
+          </div>
+          <span class="archetype">Modular Stack</span>
+        </div>
+
+        <div class="stage-split">
+          <div class="stage light">
+            <span class="stage-label">Light</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="3" data-theme="light">
+                <path class="c-gold" d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A" />
+                <path class="c-em" d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#059669" />
+                <path class="c-ink" d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="#0C0F0E" />
+                <path class="c-ink2" d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#3A4541" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage dark">
+            <span class="stage-label">Dark</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="3" data-theme="dark">
+                <path class="c-gold" d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A" />
+                <path class="c-em" d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#10B981" />
+                <path class="c-ink" d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="#F6F5F0" />
+                <path class="c-ink2" d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#9AA5A0" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stress-bar">
+          <div class="scale-group">
+            <span class="scale-label">Scale Test</span>
+            <svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A"/><path d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#059669"/><path d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="currentColor"/><path d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#64706B"/></svg>
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A"/><path d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#059669"/><path d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="currentColor"/><path d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#64706B"/></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none"><path d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A"/><path d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#059669"/><path d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="currentColor"/><path d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#64706B"/></svg>
+          </div>
+          <div class="scale-group">
+            <span class="scale-label">App Icons</span>
+            <div class="app-icon">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A"/><path d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#10B981"/><path d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="#F6F5F0"/><path d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#9AA5A0"/></svg>
+            </div>
+            <div class="app-icon app-icon-light">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M34 13H52L48.5 20H30.5L34 13Z" fill="#C8A24A"/><path d="M16 23.5H46L42.5 30.5H12.5L16 23.5Z" fill="#059669"/><path d="M21.5 34H51.5L48 41H18L21.5 34Z" fill="#0C0F0E"/><path d="M15.5 44.5H40L36.5 51.5H12L15.5 44.5Z" fill="#3A4541"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p>
+            <strong>Meaning:</strong> Four forward-angled modular strata stacked in a subtle ascending <strong>"S"</strong>:
+            <em>Engineering</em> (base) → <em>Data</em> → <em>Automation</em> (Emerald) → <em>Applied AI</em> (Gold apex).
+            Each slab stands cleanly for one of SALNERA's operating divisions.
+          </p>
+          <p>
+            <strong>Best for:</strong> Multi-product tech group, SaaS suite sub-branding
+            (SALNERA Recon, SALNERA AI, SALNERA IoT), and modern developer-facing websites (Databricks / Scale AI vibe).
+          </p>
+          <div class="pillars">
+            <span class="pill">4-Layer Stack</span>
+            <span class="pill">Sub-Brand Ready</span>
+            <span class="pill">Forward Momentum</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 4: APEX CALIPER -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="concept-tag">Concept 04</div>
+            <div class="concept-title">Apex Caliper</div>
+          </div>
+          <span class="archetype">Flagship Emblem</span>
+        </div>
+
+        <div class="stage-split">
+          <div class="stage light">
+            <span class="stage-label">Light</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="4" data-theme="light">
+                <path class="c-ink" d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="#0C0F0E" />
+                <polygon class="c-em" points="32,35.5 37.5,45.5 26.5,45.5" fill="#059669" />
+                <rect class="c-gold" x="11" y="50.5" width="42" height="4" fill="#C8A24A" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage dark">
+            <span class="stage-label">Dark</span>
+            <div class="lockup">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" class="mark-svg" data-concept="4" data-theme="dark">
+                <path class="c-ink" d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="#F6F5F0" />
+                <polygon class="c-em" points="32,35.5 37.5,45.5 26.5,45.5" fill="#10B981" />
+                <rect class="c-gold" x="11" y="50.5" width="42" height="4" fill="#C8A24A" />
+              </svg>
+              <div class="lockup-text">
+                <span class="wordmark">SALNERA</span>
+                <span class="wordmark-sub">Data · AI · Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stress-bar">
+          <div class="scale-group">
+            <span class="scale-label">Scale Test</span>
+            <svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="currentColor"/><polygon points="32,35.5 37.5,45.5 26.5,45.5" fill="#059669"/><rect x="11" y="50.5" width="42" height="4" fill="#C8A24A"/></svg>
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="currentColor"/><polygon points="32,35.5 37.5,45.5 26.5,45.5" fill="#059669"/><rect x="11" y="50.5" width="42" height="4" fill="#C8A24A"/></svg>
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none"><path d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="currentColor"/><polygon points="32,35.5 37.5,45.5 26.5,45.5" fill="#059669"/><rect x="11" y="50.5" width="42" height="4" fill="#C8A24A"/></svg>
+          </div>
+          <div class="scale-group">
+            <span class="scale-label">App Icons</span>
+            <div class="app-icon">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="#F6F5F0"/><polygon points="32,35.5 37.5,45.5 26.5,45.5" fill="#10B981"/><rect x="11" y="50.5" width="42" height="4" fill="#C8A24A"/></svg>
+            </div>
+            <div class="app-icon app-icon-light">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="#0C0F0E"/><polygon points="32,35.5 37.5,45.5 26.5,45.5" fill="#059669"/><rect x="11" y="50.5" width="42" height="4" fill="#C8A24A"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p>
+            <strong>Meaning:</strong> Inspired by an engineer's <em>caliper / compass peak</em> and the
+            <strong>"New Era"</strong> horizon—anchored by a solid <strong>Gold Datum Base</strong> and an
+            <strong>Emerald inner core</strong> representing grounded, practical intelligence.
+          </p>
+          <p>
+            <strong>Best for:</strong> Monumental company identity, holding company / parent brand presence,
+            clean hero headers, and timeless print / signage longevity.
+          </p>
+          <div class="pillars">
+            <span class="pill">New Era</span>
+            <span class="pill">Grounded Precision</span>
+            <span class="pill">Timeless Icon</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const btnColor = document.getElementById('btnColor');
+      const btnMono = document.getElementById('btnMono');
+      btnColor.classList.toggle('active', mode === 'color');
+      btnMono.classList.toggle('active', mode === 'mono');
+
+      document.querySelectorAll('.mark-svg').forEach(svg => {
+        const concept = svg.dataset.concept;
+        const theme = svg.dataset.theme;
+        const ink = theme === 'light' ? '#0C0F0E' : '#F6F5F0';
+        const bg = theme === 'light' ? '#F6F5F0' : '#0C0F0E';
+
+        svg.querySelectorAll('.c-em').forEach(el => {
+          el.setAttribute('fill', mode === 'mono' ? ink : (theme === 'light' ? '#059669' : '#10B981'));
+        });
+        svg.querySelectorAll('.c-gold').forEach(el => {
+          el.setAttribute('fill', mode === 'mono' ? (theme === 'light' ? '#4B5551' : '#A3ADA8') : '#C8A24A');
+        });
+        svg.querySelectorAll('.c-ink2').forEach(el => {
+          el.setAttribute('fill', mode === 'mono' ? (theme === 'light' ? '#525C58' : '#8A9490') : (theme === 'light' ? '#3A4541' : '#9AA5A0'));
+        });
+        svg.querySelectorAll('.c-gold-s').forEach(el => {
+          el.setAttribute('stroke', mode === 'mono' ? bg : '#C8A24A');
+        });
+        svg.querySelectorAll('.c-em-s').forEach(el => {
+          el.setAttribute('stroke', mode === 'mono' ? bg : (theme === 'light' ? '#10B981' : '#059669'));
+        });
+      });
+    }
+
+    function toggleCanvas() {
+      const active = document.body.classList.toggle('dark-canvas');
+      document.getElementById('btnCanvas').classList.toggle('active', active);
+    }
+  </script>
+</body>
+</html>

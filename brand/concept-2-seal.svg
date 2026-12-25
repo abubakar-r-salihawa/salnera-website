@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- SALNERA Concept 2: Sovereign Seal (Octagonal Monogram) -->
+  <title>SALNERA — Sovereign Seal</title>
+  <!-- Precision-machined chamfered octagon -->
+  <path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#0C0F0E" />
+  <!-- Gold chamfer accent (upper-right facet) -->
+  <path d="M43 12L52 21" stroke="#C8A24A" stroke-width="2.4" stroke-linecap="square" />
+  <!-- Emerald bottom-left datum accent -->
+  <path d="M12 43L21 52" stroke="#10B981" stroke-width="2.4" stroke-linecap="square" />
+  <!-- Sculpted chamfered "S" matching the 45-degree octagon geometry -->
+  <path
+    d="M42 20H25L20 25V29L24 32H40L44 35V39L39 44H22"
+    stroke="#F6F5F0"
+    stroke-width="5.2"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

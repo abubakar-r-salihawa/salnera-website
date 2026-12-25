@@ -1,0 +1,11 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>SALNERA — Sovereign Seal (Monochrome White)</title>
+  <path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#FFFFFF" />
+  <path
+    d="M44 20H24.5L20.5 24V28L24.5 32H39.5L43.5 36V40L39.5 44H20"
+    stroke="#0C0F0E"
+    stroke-width="5.2"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+</svg>

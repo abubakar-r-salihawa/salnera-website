@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- SALNERA Concept 4: Apex Caliper (Architectural Monogram) -->
+  <title>SALNERA — Apex Caliper</title>
+  <!-- Outer precision caliper / New Era peak -->
+  <path d="M32 9L53 47H41.5L32 29L22.5 47H11L32 9Z" fill="#0C0F0E" />
+  <!-- Inner emerald core -->
+  <polygon points="32,35.5 37.5,45.5 26.5,45.5" fill="#10B981" />
+  <!-- Sovereign gold datum rule (precision horizon / calibration line) -->
+  <rect x="11" y="50.5" width="42" height="4" fill="#C8A24A" />
+</svg>

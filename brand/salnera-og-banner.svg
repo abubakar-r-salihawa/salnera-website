@@ -1,0 +1,78 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>SALNERA — Social / OG Banner (1200×630)</title>
+  <defs>
+    <pattern id="salnera-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E2623" stroke-width="1" />
+    </pattern>
+    <radialGradient id="salnera-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14" />
+      <stop offset="60%" stop-color="#C8A24A" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#0C0F0E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian canvas -->
+  <rect width="1200" height="630" fill="#0C0F0E" />
+  <rect width="1200" height="630" fill="url(#salnera-grid)" opacity="0.6" />
+  <rect width="1200" height="630" fill="url(#salnera-glow)" />
+
+  <!-- Subtle architectural border frame -->
+  <rect x="36" y="36" width="1128" height="558" rx="4" stroke="#242E2A" stroke-width="1.5" />
+  <!-- Gold & Emerald opposing corner ticks -->
+  <path d="M36 80V36H80" stroke="#10B981" stroke-width="3" />
+  <path d="M1120 36H1164V80" stroke="#C8A24A" stroke-width="3" />
+  <path d="M36 550V594H80" stroke="#C8A24A" stroke-width="3" />
+  <path d="M1120 594H1164V550" stroke="#10B981" stroke-width="3" />
+
+  <!-- Center Sovereign Seal -->
+  <g transform="translate(528, 128) scale(2.25)">
+    <path d="M21 8H43L56 21V43L43 56H21L8 43V21L21 8Z" fill="#F6F5F0" />
+    <path d="M41.5 13.5L50.5 22.5" stroke="#C8A24A" stroke-width="2.6" stroke-linecap="square" />
+    <path d="M13.5 41.5L22.5 50.5" stroke="#059669" stroke-width="2.6" stroke-linecap="square" />
+    <path
+      d="M44 20H24.5L20.5 24V28L24.5 32H39.5L43.5 36V40L39.5 44H20"
+      stroke="#0C0F0E"
+      stroke-width="5.2"
+      stroke-linecap="butt"
+      stroke-linejoin="miter"
+    />
+  </g>
+
+  <!-- Wordmark -->
+  <text
+    x="600"
+    y="366"
+    text-anchor="middle"
+    fill="#F6F5F0"
+    font-family="'Space Grotesk', 'Inter', system-ui, sans-serif"
+    font-size="78"
+    font-weight="700"
+    letter-spacing="20"
+  >SALNERA</text>
+
+  <!-- Gold rule -->
+  <rect x="548" y="394" width="104" height="3" fill="#C8A24A" />
+
+  <!-- Pillars -->
+  <text
+    x="600"
+    y="444"
+    text-anchor="middle"
+    fill="#10B981"
+    font-family="'JetBrains Mono', ui-monospace, monospace"
+    font-size="18"
+    font-weight="600"
+    letter-spacing="7"
+  >DATA · AUTOMATION · AI · ENGINEERING</text>
+
+  <!-- Descriptor -->
+  <text
+    x="600"
+    y="492"
+    text-anchor="middle"
+    fill="#8C9994"
+    font-family="'Inter', system-ui, sans-serif"
+    font-size="20"
+    font-weight="400"
+  >Practical sovereign technology for real-world workflows.</text>
+</svg>
